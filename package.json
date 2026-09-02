@@ -1,0 +1,22 @@
+{
+  "name": "kuromoka-dev",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.24.0",
+  "devEngines": {
+    "nodeVersion": "^24.20.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy": "pnpm build && wrangler deploy",
+    "cf:dev": "pnpm build && wrangler dev"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2",
+    "wrangler": "^4.128.0"
+  }
+}

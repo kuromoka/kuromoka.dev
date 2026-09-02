@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.log
+
+# 第三者製の skill をそのまま公開しないため
+.claude/

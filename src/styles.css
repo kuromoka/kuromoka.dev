@@ -1,0 +1,349 @@
+/* =========================================================
+   kuromoka.dev
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+
+  --paper: #e6e3d8;
+  --ink: #663300; /* アイコンの髪色。紙に対して 8:1 */
+  --rule: #6633003d;
+
+  --sheet: 46rem;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  --font-body: "Zen Kaku Gothic New", -apple-system, sans-serif;
+  --font-mono: "M PLUS 1 Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.sheet {
+  max-width: var(--sheet);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7vw, 4rem) var(--gutter) clamp(3rem, 8vw, 4.5rem);
+}
+
+.skip {
+  position: absolute;
+  left: -100vw;
+  top: 0;
+  z-index: 10;
+  padding: 0.5rem 0.875rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+:is(a, .skip):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- 名乗り ---------- */
+
+.masthead {
+  padding-bottom: clamp(2rem, 5.5vw, 3rem);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.875rem, 3vw, 1.5rem);
+}
+
+/* ドット絵は最近傍で保つ */
+.identity__icon {
+  flex: none;
+  width: clamp(3.25rem, 13vw, 5rem);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 3.4vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+/* かな内での分割は禁じ、/ の後ろだけで折り返す */
+.name__part {
+  white-space: nowrap;
+}
+
+.name__sep {
+  padding-inline: 0.25em;
+  opacity: 0.45;
+}
+
+.identity__role {
+  margin-top: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.lede {
+  max-width: 34em;
+  margin-top: clamp(1.25rem, 3.5vw, 1.75rem);
+  text-wrap: pretty;
+}
+
+/* ---------- 外部リンク ---------- */
+
+.channels {
+  margin-top: clamp(1.5rem, 4vw, 2rem);
+}
+
+.channels__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+a {
+  color: inherit;
+}
+
+.channels a,
+.entry__link a {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.channels a:hover,
+.entry__link a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* アイコン付きリンク。下線はラベルだけに引く */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.channels a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  text-decoration: none;
+}
+
+.channels a span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.channels a:hover span {
+  text-decoration-thickness: 2px;
+}
+
+.icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+/* ---------- セクション ---------- */
+
+.section {
+  padding-block: clamp(2rem, 5.5vw, 3rem);
+  border-top: 1px solid var(--rule);
+}
+
+.heading {
+  margin-bottom: clamp(1.25rem, 3.5vw, 1.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.6vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.subheading {
+  margin-block: clamp(1.75rem, 4.5vw, 2.25rem) clamp(0.875rem, 2.5vw, 1.25rem);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.subheading:first-of-type {
+  margin-top: 0;
+}
+
+/* ---------- 行 ---------- */
+
+.rows {
+  display: grid;
+  gap: clamp(1.125rem, 3vw, 1.5rem);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+}
+
+.row__key {
+  padding-top: 0.3125rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.row__val {
+  margin: 0;
+  min-width: 0;
+}
+
+.tags {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 2;
+  text-wrap: pretty;
+}
+
+/* 区切りは項目の末尾に置く。行頭に中黒がぶら下がるのを避けるため。
+   グループ内は中黒、グループ間はスラッシュの2階層 */
+.tags .t {
+  white-space: nowrap;
+}
+
+.tags .s {
+  padding-inline: 0.0625rem;
+  opacity: 0.5;
+}
+
+.tags .s--g {
+  padding-inline: 0.375rem;
+  opacity: 0.7;
+}
+
+.tags__etc {
+  padding-left: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  opacity: 0.9;
+}
+
+.entry__title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.entry__note {
+  margin-top: 0.25rem;
+  max-width: 38em;
+  text-wrap: pretty;
+}
+
+.entry__link {
+  margin-top: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- フッタ ---------- */
+
+.site-footer {
+  margin-top: clamp(2rem, 5.5vw, 3rem);
+  padding-top: clamp(1.25rem, 3vw, 1.5rem);
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  line-height: 1.9;
+  opacity: 0.85;
+  text-wrap: pretty;
+}
+
+.site-footer a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- 小さい画面 ---------- */
+
+@media (max-width: 40rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+  }
+
+  .row__key {
+    padding-top: 0;
+  }
+}
+
+/* ---------- 404 ---------- */
+
+.notfound {
+  padding-block: clamp(2rem, 6vw, 3rem) clamp(3rem, 10vw, 6rem);
+}
+
+.notfound__code {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+}

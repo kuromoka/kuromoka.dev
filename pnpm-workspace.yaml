@@ -1,0 +1,11 @@
+pmOnFail: download
+runtimeOnFail: download
+
+allowBuilds:
+  esbuild: true
+  workerd: true
+
+# pnpm の minimumReleaseAge（既定1日）より新しいバージョンを明示的に許可する
+minimumReleaseAgeExclude:
+  - miniflare@5.20260831.0-alpha
+  - wrangler@4.128.0
